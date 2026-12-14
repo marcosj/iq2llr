@@ -2,12 +2,12 @@
 
 Paired hard-bit (`bool`) and kerneled IQ (`complex128`) syndrome sampling on IBM QPUs using `qiskit_ibm_runtime.Executor` (`QuantumProgram(..., meas_level="both")`) for soft-decoded repetition codes.
 
-![Per-qubit IQ readout on ibm_marrakesh (d=3, r=3, 32 shots)](docs/img/iq.png)
+![Per-qubit IQ readout on ibm_marrakesh (d=3, r=3, 32 shots)](docs/img/iq.svg)
 
 ## Quickstart
 
 ```bash
-git clone https://github.com/<your-user>/iq2llr.git
+git clone https://github.com/marcosj/iq2llr
 cd iq2llr
 
 python -m venv .venv
