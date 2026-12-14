@@ -40,6 +40,6 @@ For a distance-$d$, $r$-round bit-flip repetition code (`shots` shots):
 * **Circuit:** `d=3`, `r=3`, `shots=32`, mid-circuit ancilla `reset`, `optimization_level=3`
 
 ## Next Steps
-1. Add `|0...0⟩` and `|1...1⟩` calibration items on the same physical layout to fit per-qubit 2D Gaussians $`(\mu_0, \Sigma_0)`$ and $`(\mu_1, \Sigma_1)`$.
-2. Compute per-measurement $\text{LLR}(z)$ and $P(1 \mid z)$ for `512`–`2048` shots (both $`|0_L\rangle`$ and $`|1_L\rangle`$).
+1. Add `|0...0⟩` and `|1...1⟩` calibration items on the same physical layout to fit per-qubit 2D Gaussians $(\mu_0, \Sigma_0)$ and $(\mu_1, \Sigma_1)$.
+2. Compute per-measurement $\text{LLR}(z)$ and $P(1 \mid z)$ for `512`–`2048` shots (both $|0_L\rangle$ and $|1_L\rangle$).
 3. Benchmark soft-weighted MWPM / BP against hard-threshold decoding.
