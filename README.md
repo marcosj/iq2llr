@@ -7,16 +7,20 @@ Paired hard-bit (`bool`) and kerneled IQ (`complex128`) syndrome sampling on IBM
 ## Quickstart
 
 ```bash
+git clone https://github.com/<your-user>/iq2llr.git
+cd iq2llr
+
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
 # 1. Inspect the included 32-shot QPU artifact
-python viz.py data/marrakesh_d3_r3.npz
+python viz.py
+python viz.py data/rep_d5_r3.npz
 
-# 2. Or re-fetch / generate a new dataset
-python qpu_sample.py --fetch dcfldgfamn1s73at2ngg --out data/marrakesh_d3_r3.npz
-python qpu_sample.py --d 3 --r 3 --shots 512 --out data/run.npz
+# 2. Or generate a new dataset
+python qpu.py -d 5 -r 4 --shots 16 -o data/rep_d5_r4.npz
+python viz.py data/rep_d5_r4.npz
 ```
 
 ## `.npz` Schema
@@ -29,7 +33,6 @@ For a distance-$d$, $r$-round bit-flip repetition code (`shots` shots):
 | `syn_{t}_iq` | `(shots, d - 1)` | `complex128` | Kerneled IQ samples, round `t` |
 | `readout` | `(shots, d)` | `bool` | Hardware-classified final data bits |
 | `readout_iq` | `(shots, d)` | `complex128` | Kerneled IQ samples, final data readout |
-| `layout` *(optional)* | `(2d - 1,)` | `int64` | Physical qubit indices `[data..., anc...]` |
 
 *(If `|0...0⟩` / `|1...1⟩` calibration items are included in the `QuantumProgram`, they are stored under `cal0_*` and `cal1_*` with the same shapes.)*
 
